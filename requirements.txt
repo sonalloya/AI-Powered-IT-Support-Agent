@@ -1,0 +1,35 @@
+# ──────────────────────────────────────────────────────────
+# AI-Powered IT Support Agent — Python Dependencies
+# Phase 3C: Embeddings + ChromaDB Vector Store
+# ──────────────────────────────────────────────────────────
+
+# Web framework
+fastapi==0.115.5
+
+# ASGI server
+uvicorn[standard]==0.32.1
+
+# Data validation (pulled in by FastAPI; pinned for reproducibility)
+pydantic==2.10.3
+
+# Environment variable management
+python-dotenv==1.0.1
+
+# Async HTTP client — used by the Ollama chat client (Phase 2)
+# Also used synchronously by the Ollama embedding client (Phase 3C)
+httpx==0.28.1
+
+# Vector database — persistent local storage of embeddings (Phase 3C)
+# chromadb provides the PersistentClient API used in vector_store.py.
+# Embeddings are pre-computed via Ollama (nomic-embed-text) and stored here.
+chromadb>=0.5.0
+
+# ──────────────────────────────────────────────────────────
+# Future phases (uncomment when ready)
+# ──────────────────────────────────────────────────────────
+
+# Phase 4 — Agentic workflow
+# langgraph==0.x.x
+
+# Phase 5 — Ticket persistence
+# aiosqlite==0.x.x

@@ -1,0 +1,15 @@
+{
+    "ticket_id": "IT-2026-000016",
+    "category": "Password",
+    "priority": "MEDIUM",
+    "title": "Password Issue - Escalation",
+    "description": "I tried resetting it through the password portal but it didn't work.",
+    "troubleshooting_attempts": [
+        "Checked account credentials"
+    ],
+    "resolution_status": "ESCALATION_RECOMMENDED",
+    "escalation_reason": "Standard remote troubleshooting cycles have been exhausted.",
+    "conversation_summary": "User encountered difficulty resetting [REDACTED] [REDACTED]. Despite checking account credentials, the issue persists. Standard remote troubleshooting has been unsuccessful.",
+    "status": "OPEN",
+    "created_at": "2026-08-18T11:28:07.421541Z"
+}

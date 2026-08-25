@@ -1,0 +1,15 @@
+{
+    "ticket_id": "IT-2026-000014",
+    "category": "VPN",
+    "priority": "HIGH",
+    "title": "VPN Issue - Escalation",
+    "description": "I verified my username and password, but the authentication error is still there.",
+    "troubleshooting_attempts": [
+        "Checked account credentials"
+    ],
+    "resolution_status": "ESCALATION_RECOMMENDED",
+    "escalation_reason": "Standard remote troubleshooting cycles have been exhausted.",
+    "conversation_summary": "User reports persistent VPN authentication failure despite verified credentials. Attempts to resolve include manual verification of username and password.",
+    "status": "OPEN",
+    "created_at": "2026-08-17T04:21:25.675375Z"
+}

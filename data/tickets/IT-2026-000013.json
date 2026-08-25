@@ -1,0 +1,16 @@
+{
+    "ticket_id": "IT-2026-000013",
+    "category": "Password",
+    "priority": "MEDIUM",
+    "title": "Password Issue - Escalation",
+    "description": "I checked my username and password, but the authentication error is still there.",
+    "troubleshooting_attempts": [
+        "Checked account credentials",
+        "Restarted VPN client"
+    ],
+    "resolution_status": "ESCALATION_RECOMMENDED",
+    "escalation_reason": "Standard remote troubleshooting cycles have been exhausted.",
+    "conversation_summary": "User reports persistent authentication failure despite verified username and password checks post-VPN restart. No further progress made with standard remote troubleshooting.",
+    "status": "OPEN",
+    "created_at": "2026-08-13T11:18:44.871898Z"
+}

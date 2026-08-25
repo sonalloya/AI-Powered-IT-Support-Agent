@@ -1,0 +1,16 @@
+{
+    "ticket_id": "IT-2026-000015",
+    "category": "Password",
+    "priority": "MEDIUM",
+    "title": "Password Issue - Escalation",
+    "description": "I checked the password and MFA, cleared the cached credentials, and tried again, but I still cannot connect.",
+    "troubleshooting_attempts": [
+        "Checked account credentials",
+        "Verified MFA / 2FA"
+    ],
+    "resolution_status": "ESCALATION_RECOMMENDED",
+    "escalation_reason": "Multiple troubleshooting attempts completed without resolution.",
+    "conversation_summary": "User persistently unable to connect despite clearing MFA cached credentials and verifying account details.",
+    "status": "OPEN",
+    "created_at": "2026-08-18T05:36:06.654563Z"
+}

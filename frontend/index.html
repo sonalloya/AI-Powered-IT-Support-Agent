@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-Powered IT Support Agent – Instant AI-driven help for IT troubleshooting, information gathering, and automated ticket escalation." />
+  <title>AI IT Support Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=5b" />
+</head>
+<body>
+
+  <!-- ======================================================
+       APPLICATION SHELL
+       ====================================================== -->
+  <div class="app-shell">
+
+    <!-- ── Header ── -->
+    <header class="app-header" role="banner">
+      <div class="header-left">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+            <path d="M8 14C8 10.686 10.686 8 14 8C17.314 8 20 10.686 20 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="14" cy="17" r="3" fill="white"/>
+            <circle cx="9.5" cy="14" r="1.5" fill="white" opacity="0.6"/>
+            <circle cx="18.5" cy="14" r="1.5" fill="white" opacity="0.6"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="header-title-group">
+          <h1 class="header-title">AI IT Support Agent</h1>
+          <span class="header-subtitle">Enterprise Helpdesk & Escalation</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="header-nav" role="tablist" aria-label="Support Navigation">
+        <button id="navChatBtn" class="nav-tab active" role="tab" aria-selected="true">
+          💬 Chat
+        </button>
+        <button id="navDashboardBtn" class="nav-tab" role="tab" aria-selected="false">
+          📊 Dashboard
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <div class="status-badge" id="statusBadge" role="status" aria-live="polite" title="Backend Server Status">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-label" id="statusLabel">Connecting…</span>
+        </div>
+
+        <button id="ticketsBtn" class="header-btn secondary-btn" aria-label="View support tickets" title="View all created support tickets">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span>Tickets</span>
+        </button>
+
+        <button id="newChatBtn" class="header-btn primary-btn" aria-label="Start a new conversation" title="Clear chat and start a new session">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>New Conversation</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Main Chat Area ── -->
+    <main class="chat-container" id="chatContainer" role="main">
+
+      <!-- Empty state shown before first message -->
+      <div class="empty-state" id="emptyState" aria-label="Welcome screen">
+        <div class="empty-state-icon" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="56" height="56" rx="16" fill="url(#esGrad)"/>
+            <path d="M16 28C16 21.373 21.373 16 28 16C34.627 16 40 21.373 40 28" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="28" cy="34" r="5" fill="white"/>
+            <circle cx="18" cy="28" r="2.5" fill="white" opacity="0.55"/>
+            <circle cx="38" cy="28" r="2.5" fill="white" opacity="0.55"/>
+            <defs>
+              <linearGradient id="esGrad" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h2 class="empty-state-heading">Hello! I'm your AI IT Support Agent</h2>
+        <p class="empty-state-body">
+          Describe your IT issue and I'll help you troubleshoot it step by step. If an issue cannot be resolved, I will automatically generate a formal escalation ticket.
+        </p>
+        <div class="suggestion-chips" role="list" aria-label="Suggested IT questions">
+          <button class="chip" role="listitem" data-query="I can't connect to my VPN and I'm getting an authentication error.">🔒 VPN authentication error</button>
+          <button class="chip" role="listitem" data-query="I forgot my company password. How do I reset it?">🔑 Forgot password</button>
+          <button class="chip" role="listitem" data-query="My Wi-Fi keeps disconnecting every few minutes.">📶 Wi-Fi keeps disconnecting</button>
+          <button class="chip" role="listitem" data-query="Outlook crashes every time I open it.">📧 Outlook keeps crashing</button>
+          <button class="chip" role="listitem" data-query="I cannot access the shared company folder.">📁 Can't access shared folder</button>
+          <button class="chip" role="listitem" data-query="I need to install Python on my company laptop.">💻 Need to install software</button>
+        </div>
+      </div>
+
+      <!-- Messages are injected here by app.js -->
+      <div class="messages-list" id="messagesList" role="log" aria-live="polite" aria-label="Conversation history"></div>
+
+    </main>
+
+    <!-- ── Input Bar ── -->
+    <footer class="input-bar" role="contentinfo">
+      <div class="input-wrapper">
+        <textarea
+          id="userInput"
+          class="input-field"
+          placeholder="Describe your technical issue or answer the follow-up question…"
+          rows="1"
+          maxlength="2000"
+          aria-label="Type your IT support message"
+          autocomplete="off"
+          spellcheck="true"
+        ></textarea>
+        <button
+          id="sendBtn"
+          class="send-btn"
+          aria-label="Send message"
+          title="Send (Enter)"
+          disabled
+        >
+          <svg class="send-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 10L17 3L10 17L8.5 11.5L3 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <p class="input-hint">Press <kbd>Enter</kbd> to send &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> for new line</p>
+    </footer>
+
+    <!-- ── Dashboard Container ── -->
+    <main class="dashboard-container" id="dashboardContainer" role="main" style="display: none;">
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <div class="db-header-left">
+          <h2 class="db-title">Dashboard Overview</h2>
+          <span class="db-timestamp" id="dbTimestamp">Loading stats...</span>
+        </div>
+        <button id="dbRefreshBtn" class="db-refresh-btn" aria-label="Refresh dashboard metrics">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+          </svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+
+      <!-- Error State -->
+      <div class="db-error-state" id="dbErrorState" style="display: none;">
+        <p class="db-error-text">Unable to load dashboard data. Please make sure the backend server is running.</p>
+        <button id="dbRetryBtn" class="db-retry-btn">Retry</button>
+      </div>
+
+      <!-- Empty State -->
+      <div class="db-empty-state" id="dbEmptyState" style="display: none;">
+        <p class="db-empty-text">No support tickets have been created yet.</p>
+      </div>
+
+      <!-- Dashboard Grid Content -->
+      <div id="dbContentGrid">
+        <!-- Stats Summary Cards -->
+        <div class="stats-grid">
+          <div class="stat-card border-purple">
+            <span class="stat-label">Total Tickets</span>
+            <span class="stat-value" id="statTotal">--</span>
+          </div>
+          <div class="stat-card border-green">
+            <span class="stat-label">Open Tickets</span>
+            <span class="stat-value" id="statOpen">--</span>
+          </div>
+          <div class="stat-card border-blue">
+            <span class="stat-label">In Progress</span>
+            <span class="stat-value" id="statInProgress">--</span>
+          </div>
+          <div class="stat-card border-purple font-green">
+            <span class="stat-label">Closed Tickets</span>
+            <span class="stat-value" id="statClosed">--</span>
+          </div>
+          <div class="stat-card border-red">
+            <span class="stat-label">High Priority</span>
+            <span class="stat-value font-red" id="statHigh">--</span>
+          </div>
+          <div class="stat-card border-orange">
+            <span class="stat-label">Medium Priority</span>
+            <span class="stat-value font-orange" id="statMedium">--</span>
+          </div>
+          <div class="stat-card border-blue">
+            <span class="stat-label">Low Priority</span>
+            <span class="stat-value font-neutral" id="statLow">--</span>
+          </div>
+        </div>
+
+        <!-- Distributions / Charts Section -->
+        <div class="distributions-grid">
+          <div class="dist-card">
+            <h3 class="dist-title">Tickets by Category</h3>
+            <div class="dist-list" id="distCategoriesList">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+          <div class="dist-card">
+            <h3 class="dist-title">Tickets by Priority</h3>
+            <div class="dist-list" id="distPrioritiesList">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+          <div class="dist-card">
+            <h3 class="dist-title">Tickets by Status</h3>
+            <div class="dist-list" id="distStatusesList">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Support Tickets Table -->
+        <div class="recent-tickets-section">
+          <h3 class="recent-title">Recent Support Tickets</h3>
+
+          <!-- Filter Bar (Phase 6C) -->
+          <div class="db-filter-bar">
+            <div class="filter-group">
+              <label for="filterCategory" class="filter-label">Category</label>
+              <select id="filterCategory" class="filter-select">
+                <option value="ALL">All Categories</option>
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+            
+            <div class="filter-group">
+              <label for="filterPriority" class="filter-label">Priority</label>
+              <select id="filterPriority" class="filter-select">
+                <option value="ALL">All Priorities</option>
+                <option value="HIGH">HIGH</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="LOW">LOW</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterStatus" class="filter-label">Status</label>
+              <select id="filterStatus" class="filter-select">
+                <option value="ALL">All Statuses</option>
+                <option value="OPEN">OPEN</option>
+                <option value="IN_PROGRESS">IN PROGRESS</option>
+                <option value="CLOSED">CLOSED</option>
+              </select>
+            </div>
+
+            <div class="filter-group search-group">
+              <label for="filterSearch" class="filter-label">Search</label>
+              <input type="text" id="filterSearch" class="filter-input" placeholder="Search ID, title, desc..." />
+            </div>
+
+            <button id="dbClearFiltersBtn" class="db-clear-btn" disabled>
+              Clear Filters
+            </button>
+            
+            <span class="db-match-count" id="dbMatchCount">Showing -- tickets</span>
+          </div>
+
+          <div class="recent-table-container">
+            <table class="recent-table">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Category</th>
+                  <th>Title</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Created At</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recentTicketsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div><!-- /.app-shell -->
+
+  <!-- ======================================================
+       TICKET DETAILS MODAL
+       ====================================================== -->
+  <div class="modal-backdrop" id="ticketModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-badge" id="modalPriorityBadge">HIGH</span>
+          <h2 class="modal-title" id="modalTitle">Ticket Details</h2>
+        </div>
+        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close ticket details">&times;</button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <div class="ticket-meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Ticket ID</span>
+            <span class="meta-value font-mono" id="modalTicketId">IT-2026-000001</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Status</span>
+            <span class="meta-value" id="modalStatus">OPEN</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Category</span>
+            <span class="meta-value" id="modalCategory">VPN</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Created At</span>
+            <span class="meta-value" id="modalCreatedAt">--</span>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="section-heading">Issue Description</h3>
+          <p class="section-text" id="modalDescription">--</p>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="section-heading">Confirmed Troubleshooting Attempts</h3>
+          <ul class="attempts-list" id="modalAttemptsList"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="section-heading">Escalation Summary</h3>
+          <p class="section-text highlight-box" id="modalSummary">--</p>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="section-heading">Escalation Reason</h3>
+          <p class="section-text" id="modalEscalationReason">--</p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="modal-action-btn secondary" id="modalCopyIdBtn">Copy Ticket ID</button>
+        <button class="modal-action-btn primary" id="modalDoneBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       TICKETS LIST DRAWER / MODAL
+       ====================================================== -->
+  <div class="modal-backdrop" id="ticketsListModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ticketsListTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="ticketsListTitle">Support Tickets</h2>
+        <button class="modal-close-btn" id="ticketsListCloseBtn" aria-label="Close tickets list">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="tickets-subtitle">Locally stored escalation tickets for this system.</p>
+        <div class="tickets-container" id="ticketsContainer">
+          <p class="empty-tickets">No tickets created yet.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-action-btn primary" id="ticketsListDoneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js?v=5b"></script>
+</body>
+</html>

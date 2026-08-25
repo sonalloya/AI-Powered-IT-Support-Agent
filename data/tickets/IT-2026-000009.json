@@ -1,0 +1,13 @@
+{
+    "ticket_id": "IT-2026-000009",
+    "category": "Common IT Errors",
+    "priority": "MEDIUM",
+    "title": "Common IT Errors Issue - Escalation",
+    "description": "I'm getting an authentication error.",
+    "troubleshooting_attempts": [],
+    "resolution_status": "ESCALATION_RECOMMENDED",
+    "escalation_reason": "Standard remote troubleshooting cycles exhausted.",
+    "conversation_summary": "User encounters persistent authentication error despite standard troubleshooting, necessitating further human intervention.",
+    "status": "OPEN",
+    "created_at": "2026-08-13T09:30:08.468946Z"
+}

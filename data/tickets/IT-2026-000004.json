@@ -1,0 +1,18 @@
+{
+    "ticket_id": "IT-2026-000004",
+    "category": "VPN",
+    "priority": "HIGH",
+    "title": "VPN Authentication Escalation",
+    "description": "Authentication error.",
+    "troubleshooting_attempts": [
+        "Checked account credentials",
+        "Restarted VPN client",
+        "Verified MFA / 2FA",
+        "Reinstalled VPN client"
+    ],
+    "resolution_status": "ESCALATION_RECOMMENDED",
+    "escalation_reason": "User confirmed all troubleshooting steps failed and requested IT support escalation.",
+    "conversation_summary": "User experiencing persistent authentication error with VPN after verifying credentials, restarting client, and enabling MFA/2FA; reinstallation of VPN client did not resolve issue.",
+    "status": "OPEN",
+    "created_at": "2026-08-13T04:43:05.998688Z"
+}

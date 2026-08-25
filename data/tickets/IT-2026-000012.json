@@ -1,0 +1,15 @@
+{
+    "ticket_id": "IT-2026-000012",
+    "category": "Common IT Errors",
+    "priority": "MEDIUM",
+    "title": "Common IT Errors Issue - Escalation",
+    "description": "I'm getting an authentication error.",
+    "troubleshooting_attempts": [
+        "Checked account credentials"
+    ],
+    "resolution_status": "ESCALATION_RECOMMENDED",
+    "escalation_reason": "Standard remote troubleshooting cycles exhausted.",
+    "conversation_summary": "User encounters persistent authentication error despite verified credentials, necessitating further investigation.",
+    "status": "OPEN",
+    "created_at": "2026-08-13T11:03:38.863060Z"
+}
